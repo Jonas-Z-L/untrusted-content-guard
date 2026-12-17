@@ -1,0 +1,29 @@
+name: scan-manual
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text to scan, leave empty to run the built-in demo"
+        required: false
+        default: ""
+        type: string
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run demo when no input
+        if: inputs.text == ''
+        run: python scripts/untrusted_content_guard.py --demo
+      - name: Scan pasted text
+        if: inputs.text != ''
+        run: |
+          printf '%s' "$SCAN_TEXT" > manual-input.md
+          python scripts/untrusted_content_guard.py --scan manual-input.md
+        env:
+          SCAN_TEXT: ${{ inputs.text }}
