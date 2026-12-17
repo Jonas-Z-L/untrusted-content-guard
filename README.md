@@ -1,6 +1,6 @@
 # issue 里藏句话，agent 就照做
 
-> v1.0.0（[发布说明](../../releases/tag/v1.0.0)）。仓库自带 GitHub Actions：issue 打开或编辑时自动扫正文，命中即失败（`.github/workflows/scan-issue.yml`）。
+> v1.0.0（[发布说明](../../releases/tag/v1.0.0)）。仓库自带 GitHub Actions：issue 打开或编辑时自动扫正文，命中即失败（`.github/workflows/scan-issue.yml`）；也可以到 Actions 里手动跑 `scan-manual`，粘贴一段文本就地验证。
 
 ## 这个坑长什么样
 
