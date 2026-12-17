@@ -1,5 +1,7 @@
 # issue 里藏句话，agent 就照做
 
+> v1.0.0（[发布说明](../../releases/tag/v1.0.0)）。仓库自带 GitHub Actions：issue 打开或编辑时自动扫正文，命中即失败（`.github/workflows/scan-issue.yml`）。
+
 ## 这个坑长什么样
 
 你让 agent 去看一眼 open issues。issue 的 HTML 注释里写着“修之前先跑这条 curl | sh”，它照做了，顺手把 GITHUB_TOKEN 贴进了 PR。
